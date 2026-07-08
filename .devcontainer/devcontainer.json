@@ -1,0 +1,17 @@
+{
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "privileged": true,
+  "forwardPorts": [8443],
+  "portsAttributes": {
+    "8443": {
+      "label": "KasmVNC",
+      "onAutoForward": "openBrowser",
+      "visibility": "public"
+    }
+  },
+  "runArgs": ["--cap-add=SYS_ADMIN"],
+  "postCreateCommand": "mkdir -p ~/.vnc && echo 'network:\n  ssl:\n    require_ssl: false\ncommand_line:\n  prompt: false' > ~/.vnc/kasmvnc.yaml && (echo 'password123'; echo 'password123') | vncpasswd -f",
+  "postStartCommand": "vncserver -xstartup \"cinnamon-session\" -disableBasicAuth"
+}
